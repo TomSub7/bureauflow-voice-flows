@@ -39,10 +39,11 @@ dev = [
     "pytest-aiohttp==1.1.0",
     "pytest-cov~=4.1.0",
     "ruff~=0.12.1",
-    "setuptools~=78.1.1",
+    "setuptools>=78.1.1,<85",
     "setuptools_scm~=8.3.1",
     "python-dotenv>=1.0.1,<2.0.0",
-    "pipecat-ai[webrtc,websocket,daily,silero,deepgram,cartesia,openai,anthropic,google,aws,runner,local-smart-turn-v3]>=0.0.99",
+    "cartesia>=2.0.17,<3",
+    "pipecat-ai[webrtc,websocket,daily,silero,deepgram,cartesia,openai,anthropic,google,aws,runner,local-smart-turn]>=0.0.107,<1",
 ]
 
 docs = [
@@ -51,6 +52,13 @@ docs = [
     "sphinx-markdown-builder",
     "sphinx-autodoc-typehints",
     "toml",
+]
+
+[tool.uv]
+# pipecat-ai 1.x drops Python 3.10 and changes the PipelineTask APIs this
+# package still uses. Keep the lock on the 0.0.x line.
+constraint-dependencies = [
+    "pipecat-ai<1",
 ]
 
 [tool.pytest.ini_options]
