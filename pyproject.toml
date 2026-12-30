@@ -59,6 +59,10 @@ docs = [
 # package still uses. Keep the lock on the 0.0.x line.
 constraint-dependencies = [
     "pipecat-ai<1",
+    "transformers>=5.25.0; python_full_version >= '3.11'",
+    "virtualenv>=21.14.9",
+    "filelock>=4.2.1; python_full_version >= '3.11'",
+    "dnspython>=2.9.2; python_full_version >= '3.11'",
 ]
 
 [tool.pytest.ini_options]
